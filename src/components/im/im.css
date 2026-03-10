@@ -1,0 +1,52 @@
+.im {
+  font-size: 3rem;
+  color: white;
+  font-family: "Open Sans", sans-serif;
+  margin-top: 20px; /* instead of position: relative + top: 20px */
+}
+
+.im-text {
+  color: yellow;
+}
+
+/* ── Rolling hover effect ── */
+
+.rolling-word {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1;
+  cursor: default;
+  height: 1em;
+}
+
+.rolling-letter {
+  display: inline-flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 1em;
+}
+
+/* Slowed down: 0.65s instead of 0.38s */
+.rolling-top,
+.rolling-bottom {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--stagger, 0ms);
+}
+
+.rolling-word:hover .rolling-top {
+  transform: translateY(-100%);
+}
+
+.rolling-word:hover .rolling-bottom {
+  transform: translateY(-100%);
+}
+
+@media (max-width: 480px) {
+  .im {
+    font-size: 2rem;
+  }
+}

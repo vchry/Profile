@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap');
+
+.navbar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.navbar-pill {
+  position: absolute;
+  top: 5px;
+  height: calc(100% - 10px);
+  background: white;
+  border-radius: 10px;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  z-index: 0;
+}
+
+.navbar-frame {
+  position: absolute;
+  top: 5px;
+  height: calc(100% - 10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.navbar-link {
+  position: relative;
+  z-index: 1;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.25s ease;
+  white-space: nowrap;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navbar-link.is-active {
+  color: #1c1c1c;
+}
+
+.navbar-link:not(.is-active) {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.navbar-link:not(.is-active):hover {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Optional: tiny mobile adjustments */
+@media (max-width: 480px) {
+  .navbar-link {
+    padding: 8px 14px;  /* slightly smaller padding on very small screens */
+    font-size: 13px;
+  }
+}

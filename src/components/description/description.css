@@ -1,0 +1,62 @@
+.description {
+  z-index: 100;
+  color: white;
+  background-color: black;
+  font-size: clamp(28px, 8vw, 60px);
+  height: 85vh;
+  text-align: center;
+  margin: 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  perspective: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 0.25em;
+}
+
+.key {
+  color: yellow;
+  display: inline-block;
+  width: 4.5ch;
+  text-align: left;
+  transform-origin: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Tablet (portrait) */
+@media (max-width: 768px) {
+  .description {
+    height: 85dvh; /* dynamic viewport height — avoids browser chrome overlap on mobile */
+    padding: 0 20px;
+  }
+}
+
+/* Phone (portrait) */
+@media (max-width: 480px) {
+  .description {
+    height: 85dvh;
+    padding: 0 12px;
+  }
+
+  .key {
+    width: 5ch; /* slightly wider to avoid clipping on small screens */
+  }
+}
+
+/* Landscape phones */
+@media (max-width: 768px) and (orientation: landscape) {
+  .description {
+    height: 100dvh;
+    font-size: clamp(20px, 6vw, 40px);
+  }
+}

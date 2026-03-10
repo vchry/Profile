@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&display=swap');
+
+/* ── Outer scroll container ──────────────────────────────── */
+.lines__wrapper {
+  position: relative;
+  height: 400vh;
+  overflow: clip;
+}
+
+/* ── Sticky panel ────────────────────────────────────────── */
+.lines__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  /* Fix: use dvh on mobile to account for browser chrome */
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: black;
+  overflow: hidden;
+}
+
+/* ── Perspective scene ───────────────────────────────────── */
+.lines__scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  /* Desktop perspective */
+  perspective: 70vw;
+}
+
+/* ── Rotating list ───────────────────────────────────────── */
+.lines__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  position: absolute;
+  inset: 0;
+
+  font-family: 'Syne', sans-serif;
+  font-size: 5vw;
+  line-height: 5vw;
+  font-weight: 700;
+  text-align: center;
+
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ── Individual items ────────────────────────────────────── */
+.lines__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  color: white;
+  text-transform: lowercase;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Prevent text clipping on Safari mobile */
+  -webkit-transform-style: preserve-3d;
+}
+
+.lines__item:nth-child(6) {
+  color: #f5e642;
+}
+
+/* ── Large screens ───────────────────────────────────────── */
+@media (min-width: 2560px) {
+  .lines__list {
+    font-size: 132px;
+    line-height: 132px;
+  }
+}
+
+/* ── Tablet (769px – 1024px) ─────────────────────────────── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .lines__scene {
+    perspective: 90vw;
+  }
+
+  .lines__list {
+    font-size: 6vw;
+    line-height: 6vw;
+  }
+}
+
+/* ── Mobile landscape / small tablet (481px – 768px) ─────── */
+@media (max-width: 768px) {
+  .lines__scene {
+    perspective: 480px;
+  }
+
+  .lines__list {
+    font-size: 6.5vw;
+    line-height: 6.5vw;
+  }
+}
+
+/* ── Mobile portrait (≤ 480px) ──────────────────────────── */
+@media (max-width: 480px) {
+  .lines__scene {
+    perspective: 320px;
+  }
+
+  .lines__list {
+    font-size: 7vw;
+    line-height: 7vw;
+    letter-spacing: -0.02em;
+  }
+
+  .lines__item {
+    width: 90%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ── Landscape orientation on phones ────────────────────── */
+@media (max-width: 768px) and (orientation: landscape) {
+  .lines__scene {
+    perspective: 600px;
+  }
+
+  .lines__list {
+    font-size: 5vw;
+    line-height: 5vw;
+  }
+}
+
+/* ── Reduce motion preference ────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .lines__list {
+    will-change: auto;
+  }
+}

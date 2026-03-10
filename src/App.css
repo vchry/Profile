@@ -1,0 +1,13 @@
+.hero {
+    z-index: 1;
+    /* min-height: calc(100vh - 50px); */
+}
+
+.description{
+    position: relative;
+    z-index: 999;
+}
+/* 
+.lines{
+    max-height: 150vh;
+} */
